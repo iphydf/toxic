@@ -1,0 +1,10 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "fake_ncurses",
+    srcs = ["fake_ncurses.c"],
+    hdrs = ["curses.h", "ncurses.h"],
+    defines = ["HAVE_WIDECHAR"],
+    includes = ["."],
+    visibility = ["//visibility:public"],
+)
